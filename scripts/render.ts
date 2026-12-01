@@ -813,7 +813,7 @@ async function main() {
   if (!args.config) {
     console.error(
       [
-        "Usage: npx tsx render.ts <shots.json> [options]",
+        "Usage: node <skill-dir>/node_modules/tsx/dist/cli.mjs <skill-dir>/scripts/render.ts <shots.json> [options]",
         "",
         "Options:",
         "  --only id1,id2          render only these image ids",

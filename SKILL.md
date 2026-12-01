@@ -12,7 +12,7 @@ iterate fast.
 
 `SKILL_DIR` below means the folder containing this SKILL.md (when installed as a Claude
 Code plugin, that's `${CLAUDE_PLUGIN_ROOT}`). Never write into `SKILL_DIR` except for
-`npm install`; all project output goes in the user's project.
+`npm ci`; all project output goes in the user's project.
 
 The full `shots.json` field reference is [shots.schema.json](shots.schema.json); a worked
 example is [examples/shots.json](examples/shots.json) and the caption format is
@@ -73,10 +73,10 @@ Work through these phases in order. Keep the user in the loop at the two checkpo
 ### 1. Setup (first run only)
 
 ```bash
-[ -d "$SKILL_DIR/node_modules" ] || npm install --prefix "$SKILL_DIR"
+[ -d "$SKILL_DIR/node_modules" ] || npm ci --prefix "$SKILL_DIR"
 ```
 
-PowerShell: `if (-not (Test-Path "$SKILL_DIR/node_modules")) { npm install --prefix "$SKILL_DIR" }`
+PowerShell: `if (-not (Test-Path "$SKILL_DIR/node_modules")) { npm ci --prefix "$SKILL_DIR" }`
 
 Requires Node 18+. No API keys, no network at render time. Works on macOS, Linux and
 Windows (iOS simulator capture in phase 3 is macOS-only; Android works everywhere).
@@ -113,7 +113,7 @@ Screenshots go in `social-shots/screens/` as PNG/JPG. Prefer, in order:
 2. **Capture from a running simulator** (if the user has one open with the app running):
    - iOS: `xcrun simctl io booted screenshot social-shots/screens/<name>.png`
    - Android: `adb exec-out screencap -p > social-shots/screens/<name>.png`
-   Navigate between screens with a deep link: `npx uri-scheme open "<scheme>://<route>" --ios`
+   Navigate between screens with a deep link: `npx uri-scheme@2.3.2 open "<scheme>://<route>" --ios`
    (scheme from `app.json`), or ask the user to tap through while you capture.
 3. **Maestro** (if `.maestro/` exists or the user wants full automation) — a flow with
    `takeScreenshot` steps.
